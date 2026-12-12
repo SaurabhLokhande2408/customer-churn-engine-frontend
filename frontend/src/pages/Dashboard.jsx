@@ -31,13 +31,11 @@ export default function Dashboard() {
     metrics: null,
     reason: 'Checking metrics availability...',
   });
-  const [fetchError, setFetchError] = useState(null);
   const [actionError, setActionError] = useState(null);
   const [confirmAction, setConfirmAction] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const loadDashboardTelemetry = useCallback(async () => {
-    setFetchError(null);
     try {
       const [trainRes, ensRes] = await Promise.all([
         getTrainingStatus(),
@@ -61,9 +59,8 @@ export default function Dashboard() {
           reason: parsed.message,
         });
       }
-    } catch (err) {
-      const parsed = extractApiError(err);
-      setFetchError(parsed.message);
+    } catch {
+      // Telemetry unavailable; status cards reflect current availability
     }
   }, []);
 
@@ -145,15 +142,6 @@ export default function Dashboard() {
           )}
         </div>
       </section>
-
-      {fetchError && (
-        <ErrorState
-          title="Backend telemetry unavailable"
-          message={fetchError}
-          onRetry={loadDashboardTelemetry}
-          compact
-        />
-      )}
 
       {actionError && (
         <ErrorState

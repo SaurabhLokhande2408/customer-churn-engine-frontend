@@ -1,24 +1,15 @@
 import { Menu, RefreshCw, Sun, Moon, ChevronRight } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import { formatCurrentDate } from '../utils/formatters';
-import StatusBadge from './StatusBadge';
 
 export default function Navbar({
   pageTitle,
-  health,
   onOpenMobileMenu,
   onRefresh,
   isRefreshing = false,
 }) {
   const { theme, toggleTheme } = useTheme();
   const currentDate = formatCurrentDate();
-
-  const healthBadge =
-    health.status === 'healthy'
-      ? { tone: 'emerald', label: 'API Connected', pulse: false }
-      : health.status === 'checking'
-      ? { tone: 'blue', label: 'Checking API', spinning: true }
-      : { tone: 'rose', label: 'API Offline', pulse: true };
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#E5E5E5] bg-white/90 backdrop-blur-md dark:border-neutral-800 dark:bg-[#111111]/90">
@@ -35,8 +26,11 @@ export default function Navbar({
           </button>
 
           <div className="flex min-w-0 items-center gap-1.5 text-sm">
-            <span className="hidden text-[#737373] dark:text-[#A3A3A3] sm:inline">
-              Churn Engine
+            <span
+              className="hidden text-[#737373] dark:text-[#A3A3A3] sm:inline"
+              title="MEOW – Model Evaluation & Optimization Workbench"
+            >
+              MEOW
             </span>
             <ChevronRight className="hidden h-3.5 w-3.5 text-[#A3A3A3] sm:inline" />
             <h1 className="truncate font-semibold tracking-tight text-[#171717] dark:text-[#F5F5F5]">
@@ -45,20 +39,8 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* Right: health, date, refresh, theme */}
+        {/* Right: date, refresh, theme */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-          <div title={health.message}>
-            <StatusBadge
-              tone={healthBadge.tone}
-              label={healthBadge.label}
-              pulse={healthBadge.pulse}
-              spinning={healthBadge.spinning}
-              size="md"
-            />
-          </div>
-
-          <span className="hidden h-4 w-px bg-[#E5E5E5] dark:bg-neutral-800 md:inline-block" />
-
           <span className="hidden text-xs font-medium text-[#737373] dark:text-[#A3A3A3] md:inline">
             {currentDate}
           </span>

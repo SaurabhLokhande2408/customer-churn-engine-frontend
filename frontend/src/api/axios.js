@@ -1,7 +1,7 @@
 import axios from 'axios';
+import { API_BASE_URL, WS_BASE_URL } from '../lib/config';
 
-export const API_BASE_URL =
-  (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+export { API_BASE_URL, WS_BASE_URL };
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -32,7 +32,7 @@ export function extractApiError(error) {
     if (error.request) {
       return {
         status: null,
-        message: `Cannot reach backend server at ${API_BASE_URL}. Ensure FastAPI is running.`,
+        message: `Cannot reach backend server at ${API_BASE_URL}.`,
         isNetworkError: true,
       };
     }

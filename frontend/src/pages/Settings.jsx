@@ -77,7 +77,7 @@ export default function Settings() {
           <div className="rounded-lg border border-[#E5E5E5] bg-[#F5F5F5]/60 p-4 dark:border-neutral-800 dark:bg-neutral-900">
             <dt className="text-[11px] uppercase tracking-wider text-[#A3A3A3]">Platform</dt>
             <dd className="mt-1 text-xs font-semibold text-[#171717] dark:text-[#F5F5F5]">
-              Customer Churn Prediction Engine
+              MEOW – Model Evaluation & Optimization Workbench
             </dd>
           </div>
           <div className="rounded-lg border border-[#E5E5E5] bg-[#F5F5F5]/60 p-4 dark:border-neutral-800 dark:bg-neutral-900">

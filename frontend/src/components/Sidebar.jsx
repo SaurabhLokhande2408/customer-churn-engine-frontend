@@ -9,7 +9,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   X,
-  Activity,
   Code2,
 } from 'lucide-react';
 
@@ -28,17 +27,22 @@ const SYSTEM_NAV = [
 
 function BrandMark({ collapsed }) {
   return (
-    <div className="flex items-center gap-2.5 overflow-hidden">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-white dark:bg-white dark:text-[#171717]">
-        <Activity className="h-4 w-4" />
-      </div>
+    <div
+      className="flex items-center gap-2.5 overflow-hidden"
+      title="MEOW – Model Evaluation & Optimization Workbench"
+    >
+      <img
+        src="/logo.jpg"
+        alt="MEOW logo"
+        className="h-8 w-8 shrink-0 rounded-lg object-cover border border-[#E5E5E5] dark:border-neutral-800"
+      />
       {!collapsed && (
         <div className="min-w-0">
           <div className="truncate text-[13px] font-semibold tracking-tight text-[#171717] dark:text-[#F5F5F5]">
-            Churn Engine
+            MEOW
           </div>
           <div className="truncate text-[11px] text-[#737373] dark:text-[#A3A3A3]">
-            ML Analytics
+            Model Evaluation & Optimization Workbench
           </div>
         </div>
       )}
@@ -149,15 +153,18 @@ function SidebarContent({ collapsed, onToggleCollapse, onCloseMobile, isMobile =
         {!collapsed || isMobile ? (
           <div className="rounded-lg bg-[#F5F5F5] px-3 py-2.5 dark:bg-neutral-900">
             <p className="text-[11px] font-medium text-[#171717] dark:text-[#F5F5F5]">
-              Telecom Churn Engine
+              MEOW
             </p>
             <p className="mt-0.5 text-[11px] text-[#737373] dark:text-[#A3A3A3]">
-              Production ML Console
+              Model Evaluation & Optimization Workbench
             </p>
           </div>
         ) : (
           <div className="flex justify-center py-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" title="Churn Engine" />
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-[#2563EB]"
+              title="MEOW – Model Evaluation & Optimization Workbench"
+            />
           </div>
         )}
       </div>

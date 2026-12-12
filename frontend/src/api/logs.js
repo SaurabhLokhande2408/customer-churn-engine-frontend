@@ -1,4 +1,5 @@
-import apiClient, { API_BASE_URL } from './axios';
+import apiClient from './axios';
+import { WS_BASE_URL } from '../lib/config';
 
 export async function getRecentLogs(limit = 200) {
   const { data } = await apiClient.get('/api/logs', {
@@ -8,6 +9,5 @@ export async function getRecentLogs(limit = 200) {
 }
 
 export function getLogsWebSocketUrl() {
-  const wsBase = API_BASE_URL.replace(/^http/i, 'ws');
-  return `${wsBase}/ws/logs`;
+  return `${WS_BASE_URL}/ws/logs`;
 }

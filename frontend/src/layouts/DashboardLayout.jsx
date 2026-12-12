@@ -43,7 +43,6 @@ export default function DashboardLayout() {
       <div className="flex min-w-0 flex-1 flex-col">
         <Navbar
           pageTitle={pageTitle}
-          health={health}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onRefresh={handleRefresh}
           isRefreshing={isRefreshing || health.isChecking}
