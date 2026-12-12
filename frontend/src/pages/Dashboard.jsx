@@ -22,7 +22,7 @@ import ErrorState from '../components/ErrorState';
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { health, refreshNonce } = useOutletContext();
+  const { health, refreshNonce, sessionResetNonce } = useOutletContext();
 
   const [trainingState, setTrainingState] = useState({ status: 'idle', result: null, error: null });
   const [ensembleState, setEnsembleState] = useState({ status: 'idle', result: null, error: null });
@@ -67,6 +67,20 @@ export default function Dashboard() {
   useEffect(() => {
     loadDashboardTelemetry();
   }, [loadDashboardTelemetry, refreshNonce]);
+
+  useEffect(() => {
+    if (sessionResetNonce > 0) {
+      setActionError(null);
+      setConfirmAction(null);
+      setTrainingState({ status: 'idle', result: null, error: null });
+      setEnsembleState({ status: 'idle', result: null, error: null });
+      setMetricsState({
+        available: false,
+        metrics: null,
+        reason: 'No metrics available yet.',
+      });
+    }
+  }, [sessionResetNonce]);
 
   const anyRunning =
     trainingState?.status === 'running' || ensembleState?.status === 'running';

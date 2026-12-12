@@ -34,7 +34,7 @@ const WS_STATUS_META = {
 };
 
 export default function Logs() {
-  const { refreshNonce } = useOutletContext();
+  const { refreshNonce, sessionResetNonce } = useOutletContext();
   const [tailLimit, setTailLimit] = useState(1000);
   const [autoScroll, setAutoScroll] = useState(true);
   const [wrapLines, setWrapLines] = useState(true);
@@ -60,6 +60,14 @@ export default function Logs() {
       loadRecentLogs(tailLimit);
     }
   }, [refreshNonce, loadRecentLogs, tailLimit]);
+
+  useEffect(() => {
+    if (sessionResetNonce > 0) {
+      clearDisplay();
+      reconnect();
+      loadRecentLogs(tailLimit);
+    }
+  }, [sessionResetNonce, clearDisplay, reconnect, loadRecentLogs, tailLimit]);
 
   const classifiedLogs = useMemo(
     () =>

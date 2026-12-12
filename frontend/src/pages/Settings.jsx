@@ -1,10 +1,12 @@
-import { Sun, Moon, Info, Shield } from 'lucide-react';
+import { Sun, Moon, Info, Shield, Power, Loader2 } from 'lucide-react';
+import { useOutletContext } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
 
 const FRONTEND_VERSION = '1.0.0';
 
 export default function Settings() {
   const { theme, setTheme } = useTheme();
+  const { openCloseSessionModal, isClosingSession } = useOutletContext();
 
   return (
     <div className="space-y-6">
@@ -136,6 +138,34 @@ export default function Settings() {
             existing FastAPI endpoints. Customer-level churn inference forms are reserved for a
             future phase once a prediction API endpoint is introduced.
           </p>
+        </div>
+      </section>
+
+      {/* Session Management */}
+      <section className="rounded-xl border border-[#E5E5E5] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-neutral-800 dark:bg-[#141414]">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="text-sm font-semibold text-[#171717] dark:text-[#F5F5F5]">
+              Session Management
+            </h2>
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#737373] dark:text-[#A3A3A3]">
+              Stop any active training or ensemble evaluation job, clear generated artifacts and logs
+              on the server, and reset the dashboard to a fresh idle session.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={openCloseSessionModal}
+            disabled={isClosingSession}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-xs font-medium text-red-700 transition-all duration-150 hover:border-red-300 hover:bg-red-100 active:scale-[0.98] disabled:opacity-60 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300 dark:hover:border-red-800 dark:hover:bg-red-950/70"
+          >
+            {isClosingSession ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Power className="h-3.5 w-3.5" />
+            )}
+            Close Session
+          </button>
         </div>
       </section>
     </div>
